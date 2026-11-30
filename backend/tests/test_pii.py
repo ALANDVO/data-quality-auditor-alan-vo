@@ -97,3 +97,33 @@ def test_pii_scanner_mask_rule_preserved_when_hint_matches_pattern():
     assert "email" in f.types
     assert f.sensitivity == "high"
     assert "mask_email" in f.recommended_mask
+
+
+def test_pii_scanner_phone_pattern_rejects_ip_and_nonsense_values():
+    """Phone pattern does not match values such as 192.168.1.1.5 or 2020-13-45999.
+    Uses a column name that does NOT trigger the phone column-name hint,
+    so detection relies purely on value pattern matching."""
+    scanner = PIIScanner()
+    # Use a column name that doesn't match any phone hint: "contact"
+    # The phone hints are: phone, telephone, mobile, cell, tel_num, phone_number
+    records = [{"contact": "192.168.1.1.5"} for _ in range(10)]
+    findings = scanner.scan_columns(records)
+    # No phone PII should be detected since the value is an IP-like string,
+    # and "contact" doesn't match phone column hints
+    phone_findings = [f for f in findings if "phone" in f.types]
+    assert len(phone_findings) == 0, f"Phone pattern should reject IP-like values in 'contact' column, got: {phone_findings}"
+
+
+def test_pii_scanner_dob_pattern_rejects_impossible_dates():
+    """Date-of-birth pattern rejects impossible dates such as 2020-13-45.
+    Uses a column name that does NOT trigger the date_of_birth column-name hint,
+    so detection relies purely on value pattern matching."""
+    scanner = PIIScanner()
+    # Use a column name that doesn't match any DOB hint: "value"
+    # The DOB hints are: dob, birth_date, birthdate, date_of_birth
+    records = [{"value": "2020-13-45"} for _ in range(10)]
+    findings = scanner.scan_columns(records)
+    # No date_of_birth PII should be detected since the value has invalid month 13,
+    # and "value" doesn't match DOB column hints
+    dob_findings = [f for f in findings if "date_of_birth" in f.types]
+    assert len(dob_findings) == 0, f"DOB pattern should reject impossible dates in 'value' column, got: {dob_findings}"
