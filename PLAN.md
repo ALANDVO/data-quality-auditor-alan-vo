@@ -64,12 +64,16 @@ Tests: `backend/tests/test_api_integration.py`, `backend/tests/test_drift.py`
 
 ### tighten-pii-value-patterns — Tighten PII value regexes to stop false positives
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Phone pattern does not match values such as 192.168.1.1.5 or 2020-13-45999
 - Date-of-birth pattern rejects impossible dates such as 2020-13-45
 - Existing PII detection tests continue to pass
+
+Implementation: `backend/app/services/pii_scanner.py`
+
+Tests: `backend/tests/test_pii.py`
 
 ### cli-audit-schema-baseline — Honor main.py audit --schema flag for schema drift reporting
 
