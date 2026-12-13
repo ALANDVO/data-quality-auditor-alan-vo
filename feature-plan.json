@@ -75,14 +75,18 @@
     {
       "id": "tighten-pii-value-patterns",
       "title": "Tighten PII value regexes to stop false positives",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Phone pattern does not match values such as 192.168.1.1.5 or 2020-13-45999",
         "Date-of-birth pattern rejects impossible dates such as 2020-13-45",
         "Existing PII detection tests continue to pass"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/services/pii_scanner.py"
+      ],
+      "tests": [
+        "backend/tests/test_pii.py"
+      ]
     },
     {
       "id": "cli-audit-schema-baseline",

@@ -23,7 +23,7 @@ PATTERNS = {
         "mask_card: redact to ****-****-****-XXXX"
     ),
     "phone": (
-        re.compile(r"^(?!\d{4}[-/]\d{2})(?!\d{1,3}(\.\d{1,3}){3,})\+?[0-9\s().-]{10,20}$"),
+        re.compile(r"^(?!\d{4}[-/]\d{2})(?!\d{1,3}(\.\d{1,3}){3,})(?!\d{1,2}\.\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\+?[0-9\s().-]{10,20}$"),
         "medium",
         "GDPR / CCPA / TCPA",
         "mask_phone: redact digits except last 4"
